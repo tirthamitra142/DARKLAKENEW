@@ -12,13 +12,15 @@ images/logo-light.png Logo it changes into (also used in the hero)
 
 INTRO ANIMATION
 ---------------
-1. The dark logo appears on a black screen.
-2. It fades into the light logo as the screen turns white.
-3. The word DARKLAKE slowly fades in.
+1. The first logo (dark) appears on a black screen.
+2. It changes into the second logo (light) as the screen turns white.
+3. Below the second logo, the slogan slowly fades in:
+   Betrial is more than "DEATH"
 4. The site is revealed. Tap anywhere to skip.
 
 If the two logos appear in the wrong order, swap the file names of
-logo-dark.png and logo-light.png.
+logo-dark.png and logo-light.png. To change the slogan, search
+index.html for "Betrial".
 
 PUBLISH ON GITHUB (FREE, WORKS ON ANY PHONE)
 --------------------------------------------

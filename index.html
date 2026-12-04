@@ -24,8 +24,10 @@ background:#000;animation:bgfade 2s 1.6s forwards,out 1s 8.6s forwards;cursor:po
 .emblem img{position:absolute;left:0;top:0;width:100%;margin-top:-13.7%}
 .emblem .l{opacity:0;animation:show 2s 1.6s forwards}
 .emblem .d{animation:hide 2s 1.6s forwards}
-#intro h1{margin-top:28px;font-size:clamp(34px,9vw,64px);font-weight:600;letter-spacing:.22em;padding-left:.22em;color:var(--ink);
-opacity:0;filter:blur(8px);animation:word 3.4s 4.2s forwards}
+#intro .emblem{width:min(78vw,420px);aspect-ratio:1/1}
+#intro .emblem img{margin-top:0}
+#intro .slogan{margin-top:-8%;padding:0 22px;text-align:center;font-size:clamp(20px,5.4vw,32px);font-weight:600;letter-spacing:.01em;color:#1d1d1f;
+opacity:0;filter:blur(6px);animation:word 3.4s 4s forwards}
 #intro small{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font-size:12px;color:#86868b;opacity:0;animation:show 1s 5s forwards}
 @keyframes bgfade{to{background:#fff}}
 @keyframes show{to{opacity:1}}
@@ -111,7 +113,7 @@ footer .wrap>p{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.
     <img class="d" src="images/logo-dark.png" alt="">
     <img class="l" src="images/logo-light.png" alt="">
   </div>
-  <h1>DARKLAKE</h1>
+  <p class="slogan">Betrial is more than &ldquo;DEATH&rdquo;&#9760;&#65039;</p>
   <small>Tap to skip</small>
 </div>
 
