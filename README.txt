@@ -1,47 +1,37 @@
-====================================================================
-DARKLAKE — CYPRUS OFFICIAL WEBSITE
-====================================================================
+KERYNEIA CYPRUS — WEBSITE & GITHUB PAGES GUIDE
+==============================================
 
-OVERVIEW
---------
-Official responsive website for DARKLAKE, headquartered in Limassol,
-Republic of Cyprus. Designed with an Apple-inspired aesthetic,
-top-left circular emblem placement, translucent Liquid Glass surfaces,
-and a calm Sun/Moon theme toggle transition.
+1. FILES IN THIS PROJECT
+------------------------
+- index.html      : Complete website (Apple-inspired layout, Cyprus details,
+                    Sun/Moon dark & light toggle, Apple Liquid Glass transition,
+                    dual-logo logic, and light-mode slogan).
+- README.txt      : Setup and publishing instructions.
+- logo-dark.png   : (Optional/Recommended) 1st image — shown in Dark Mode.
+- logo-light.png  : (Optional/Recommended) 2nd image — shown in Light Mode.
 
-FEATURES
---------
-- Top-Left Circular Logo (Apple-style navbar badge):
-  * Dark Mode displays 'dark-logo.png' (1st emblem).
-  * Light Mode displays 'light-logo.png' (2nd emblem) with the
-    official slogan directly underneath: Betrial is more than "DEATH"☠️
-- Top-Right Sun & Moon Liquid Glass button with a smooth, calm radial
-  refractive transition between Dark Mode and Light Mode.
-- Cyprus Headquarters telemetry, Bento-grid divisions, and inquiry form.
+Note: If you have not uploaded logo-dark.png and logo-light.png yet, index.html
+automatically displays built-in fallback emblems so the site still looks complete.
+Once you add your own logo-dark.png and logo-light.png files in the same folder
+as index.html, they will load automatically.
 
-REPOSITORY FILES
-----------------
-/
-├── index.html        Complete website source code (HTML, CSS, JS)
-├── dark-logo.png     Circular logo displayed in Dark Mode (1st image)
-├── light-logo.png    Circular logo displayed in Light Mode (2nd image)
-└── README.txt        Setup and GitHub Pages publishing guide
+2. PUBLISH TO GITHUB & OPEN ON ANOTHER PHONE
+------------------------------------------
+Step 1: Create a new repository on GitHub (for example: keryneia-cyprus).
+Step 2: Upload index.html and README.txt (plus logo-dark.png and logo-light.png
+        if you have custom logo images) to the main branch of the repository.
+Step 3: On GitHub, go to Settings -> Pages.
+Step 4: Under "Build and deployment", set Source to "Deploy from a branch",
+        select the "main" branch and "/ (root)" folder, then click Save.
+Step 5: Wait 1-2 minutes for GitHub Pages to publish your URL:
+        https://<your-github-username>.github.io/<repository-name>/
+Step 6: Open that link in Safari or Chrome on any phone.
 
-HOW TO PUBLISH ON GITHUB & BROWSE FROM ANOTHER PHONE
-----------------------------------------------------
-1. Sign in or create a free account at https://github.com.
-2. Click "+" (top right) -> "New repository", name it "darklake",
-   set it to Public, and click "Create repository".
-3. Rename your two logo images on your device:
-   - 1st image (black background) -> dark-logo.png
-   - 2nd image (white background) -> light-logo.png
-4. Click "uploading an existing file" on GitHub and upload:
-   index.html, README.txt, dark-logo.png, and light-logo.png.
-   Click "Commit changes".
-5. Open the repository's "Settings" tab -> select "Pages" in the
-   left sidebar.
-6. Under "Branch", select "main" and "/ (root)", then click "Save".
-7. Wait 1–2 minutes and refresh the page. Your live URL will appear
-   at the top (e.g., https://<your-username>.github.io/darklake/).
-   Open that link on any mobile phone browser.
-====================================================================
+3. FEATURES INCLUDED
+--------------------
+- Top Sun & Moon button dedicated exclusively to switching between Dark and Light mode.
+- Apple Liquid Glass frosted-glass wave transition on theme change.
+- 1st image appears in Dark Mode; 2nd image appears in Light Mode.
+- Slogan below the 2nd image in Light Mode:
+  Betrial is more than "DEATH"☠️
+- Cyprus-based branding, sections, and footer.
