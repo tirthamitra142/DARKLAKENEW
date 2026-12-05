@@ -1,77 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DARKLAKE — Cyprus</title>
   <style>
     :root {
-      --bg-dark: #000000;
-      --bg-light: #ffffff;
-      --bg-alt: #f5f5f7;
+      --bg-primary: #000000;
+      --bg-secondary: #0a0a0c;
+      --bg-card: #141416;
+      --bg-nav: rgba(0, 0, 0, 0.78);
+      --text-primary: #f5f5f7;
+      --text-secondary: #86868b;
+      --accent: #00e5ff;
+      --accent-hover: #33ebff;
+      --danger: #ff3b30;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f7;
+      --bg-card: #ffffff;
+      --bg-nav: rgba(255, 255, 255, 0.82);
       --text-primary: #1d1d1f;
       --text-secondary: #6e6e73;
       --accent: #0071e3;
       --accent-hover: #0077ed;
-      --crimson: #d70015;
-      --nav-height: 48px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --danger: #d70015;
+      --border: rgba(0, 0, 0, 0.1);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
 
     html {
       scroll-behavior: smooth;
-      font-family: var(--font-sans);
-      color: var(--text-primary);
-      background-color: var(--bg-light);
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Apple-style Frosted Glass Navigation */
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Apple-style Frosted Navigation */
     header {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--nav-height);
-      background: rgba(255, 255, 255, 0.78);
+      z-index: 1000;
+      background-color: var(--bg-nav);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      z-index: 1000;
-      transition: background 0.4s ease, border-color 0.4s ease;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease;
     }
 
-    header.dark-mode-nav {
-      background: rgba(0, 0, 0, 0.78);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    header.dark-mode-nav a {
-      color: #f5f5f7;
-    }
-
-    nav {
+    .nav-container {
       max-width: 1024px;
-      height: 100%;
       margin: 0 auto;
-      padding: 0 22px;
+      height: 52px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      letter-spacing: -0.01em;
     }
 
-    .nav-brand {
+    .brand-title {
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.08em;
+      font-size: 16px;
+      letter-spacing: 0.14em;
       text-decoration: none;
       color: var(--text-primary);
     }
@@ -84,309 +91,289 @@
 
     .nav-links a {
       text-decoration: none;
-      color: var(--text-primary);
-      opacity: 0.85;
-      transition: opacity 0.2s ease;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      opacity: 1;
+      color: var(--text-primary);
     }
 
-    /* Hero Logo Sequence Section */
-    .hero-sequence {
-      position: relative;
-      min-height: 100vh;
-      width: 100%;
-      padding-top: var(--nav-height);
+    /* Top Theme Switcher Button */
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 980px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: scale(1.03);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: calc(100vh - 52px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      background-color: var(--bg-dark);
-      transition: background-color 1.4s cubic-bezier(0.25, 1, 0.5, 1);
-      overflow: hidden;
-    }
-
-    .hero-sequence.light-revealed {
-      background-color: var(--bg-light);
-    }
-
-    .logo-stage {
-      position: relative;
-      width: min(340px, 76vw);
-      height: min(340px, 76vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logo-stage img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-      user-select: none;
-    }
-
-    #logo-first {
-      opacity: 1;
-      transform: scale(1);
-      z-index: 2;
-    }
-
-    #logo-second {
-      opacity: 0;
-      transform: scale(0.96);
-      z-index: 1;
-    }
-
-    .hero-sequence.light-revealed #logo-first {
-      opacity: 0;
-      transform: scale(1.04);
-    }
-
-    .hero-sequence.light-revealed #logo-second {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .slogan-container {
-      margin-top: 24px;
-      padding: 0 24px;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
-    }
-
-    .hero-sequence.light-revealed .slogan-container {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .slogan-text {
-      font-size: clamp(24px, 4.5vw, 44px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .slogan-sub {
-      margin-top: 12px;
-      font-size: clamp(15px, 2vw, 19px);
-      font-weight: 400;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
-    }
-
-    .hero-cta-group {
-      margin-top: 28px;
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-      padding: 11px 22px;
-      border-radius: 980px;
-      font-size: 15px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-link {
-      color: var(--accent);
-      padding: 11px 8px;
-      font-size: 15px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .btn-link:hover {
-      text-decoration: underline;
-    }
-
-    .replay-btn {
-      margin-top: 28px;
-      background: transparent;
-      border: 1px solid rgba(0, 0, 0, 0.16);
-      color: var(--text-secondary);
-      padding: 6px 14px;
-      border-radius: 980px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .replay-btn:hover {
-      border-color: var(--text-primary);
-      color: var(--text-primary);
-    }
-
-    /* Section Containers */
-    section {
-      padding: 96px 22px;
-    }
-
-    .section-alt {
-      background-color: var(--bg-alt);
-    }
-
-    .container {
+      padding: 60px 24px 80px;
       max-width: 980px;
       margin: 0 auto;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin-bottom: 16px;
+    }
+
+    .hero-logo {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      display: none;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Show 1st image in Dark Mode, 2nd image in Light Mode */
+    [data-theme="dark"] .logo-dark {
+      display: block;
+    }
+
+    [data-theme="light"] .logo-light {
+      display: block;
+    }
+
+    /* Slogan displayed ONLY when 2nd image (Light Mode) is active */
+    .light-slogan {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 24px;
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--danger);
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    [data-theme="light"] .light-slogan {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .eyebrow {
       font-size: 13px;
       font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
+      color: var(--accent);
       margin-bottom: 10px;
-      display: block;
     }
 
-    .section-title {
-      font-size: clamp(32px, 5vw, 52px);
+    h1 {
+      font-size: clamp(38px, 6.5vw, 68px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 2.4vw, 22px);
+      color: var(--text-secondary);
+      max-width: 620px;
+      font-weight: 400;
+      margin-bottom: 34px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #000000;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 980px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    [data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      color: var(--accent);
+      text-decoration: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .btn-secondary:hover {
+      text-decoration: underline;
+    }
+
+    /* Sections */
+    section {
+      padding: 96px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 60px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(28px, 4.5vw, 44px);
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.08;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
-    .section-lead {
-      font-size: clamp(18px, 2.3vw, 22px);
-      line-height: 1.45;
+    .section-header p {
       color: var(--text-secondary);
-      max-width: 720px;
-      margin-bottom: 48px;
+      font-size: 18px;
     }
 
-    /* Bento Grid (Apple-style feature cards) */
+    /* Bento Grid (Apple Style) */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 24px;
     }
 
-    .bento-card {
-      background: #ffffff;
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 24px;
       padding: 36px 30px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      transition: transform 0.3s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, background-color 0.35s ease;
     }
 
-    .section-light .bento-card {
-      background: var(--bg-alt);
-    }
-
-    .bento-card:hover {
+    .card:hover {
       transform: translateY(-4px);
     }
 
-    .bento-card h3 {
+    .card-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card h3 {
       font-size: 22px;
       font-weight: 600;
       letter-spacing: -0.015em;
       margin-bottom: 12px;
     }
 
-    .bento-card p {
-      font-size: 15px;
-      line-height: 1.55;
+    .card p {
       color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.6;
     }
 
-    .stat-highlight {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    /* Cyprus Operations Split */
-    .cyprus-banner {
-      background: #000000;
-      color: #f5f5f7;
-      border-radius: 28px;
-      padding: 56px 40px;
+    /* Cyprus Operations Banner */
+    .cyprus-panel {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
+      gap: 40px;
       align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 48px;
+      box-shadow: var(--shadow);
     }
 
-    .cyprus-banner h3 {
-      font-size: clamp(26px, 3.5vw, 38px);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
     }
 
-    .cyprus-banner p {
-      color: #a1a1a6;
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .cyprus-meta {
-      border-left: 1px solid rgba(255, 255, 255, 0.16);
-      padding-left: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .meta-item span {
+    .stat-item strong {
       display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #86868b;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .meta-item strong {
-      font-size: 15px;
-      font-weight: 500;
-      color: #f5f5f7;
+    .stat-item span {
+      font-size: 13px;
+      color: var(--text-secondary);
     }
 
     /* Contact Form */
     .contact-box {
-      max-width: 580px;
+      max-width: 540px;
       margin: 0 auto;
-      background: #ffffff;
-      padding: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 24px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 36px;
+      box-shadow: var(--shadow);
     }
 
     .form-group {
       margin-bottom: 18px;
+      text-align: left;
     }
 
     .form-group label {
       display: block;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 6px;
-      color: var(--text-primary);
+      color: var(--text-secondary);
     }
 
     .form-group input,
@@ -394,33 +381,33 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid #d2d2d7;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
       font-family: inherit;
       font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s ease;
     }
 
     .form-group input:focus,
     .form-group textarea:focus {
+      outline: none;
       border-color: var(--accent);
     }
 
     .submit-btn {
       width: 100%;
-      background: var(--text-primary);
-      color: #ffffff;
-      border: none;
       padding: 14px;
-      border-radius: 12px;
+      border: none;
+      border-radius: 980px;
+      background: var(--accent);
+      color: #000000;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease;
     }
 
-    .submit-btn:hover {
-      opacity: 0.88;
+    [data-theme="light"] .submit-btn {
+      color: #ffffff;
     }
 
     #form-status {
@@ -428,210 +415,157 @@
       font-size: 14px;
       text-align: center;
       color: var(--accent);
-      display: none;
     }
 
-    /* Apple-style Legal & Directory Footer */
+    /* Apple-style Legal Footer */
     footer {
-      background-color: var(--bg-alt);
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-      padding: 48px 22px 36px;
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px 56px;
       font-size: 12px;
       color: var(--text-secondary);
     }
 
     .footer-inner {
-      max-width: 980px;
+      max-width: 1024px;
       margin: 0 auto;
     }
 
     .footer-note {
       padding-bottom: 20px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      line-height: 1.5;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .footer-col h4 {
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .footer-col a {
-      color: var(--text-secondary);
-      text-decoration: none;
-    }
-
-    .footer-col a:hover {
-      text-decoration: underline;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
     }
 
     .footer-bottom {
-      padding-top: 20px;
       display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    /* Mobile Adjustments */
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-left: 18px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 768px) {
       .nav-links {
-        gap: 16px;
+        display: none;
       }
-      .cyprus-banner {
+      .cyprus-panel {
         grid-template-columns: 1fr;
-        padding: 36px 24px;
-      }
-      .cyprus-meta {
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-        padding-left: 0;
-        padding-top: 20px;
-      }
-      .contact-box {
-        padding: 28px 20px;
+        padding: 32px 24px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header id="navbar" class="dark-mode-nav">
-    <nav>
-      <a href="#top" class="nav-brand">DARKLAKE</a>
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-title">DARKLAKE</a>
       <ul class="nav-links">
-        <li><a href="#manifesto">Philosophy</a></li>
         <li><a href="#divisions">Divisions</a></li>
         <li><a href="#cyprus">Cyprus HQ</a></li>
+        <li><a href="#standards">Protocol</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-    </nav>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">
+        <span id="theme-icon">☀️</span>
+        <span id="theme-text">Light Mode</span>
+      </button>
+    </div>
   </header>
 
-  <!-- Hero Sequence: 1st Image -> 2nd Image + Slogan -->
-  <main id="top">
-    <div class="hero-sequence" id="hero-stage">
-      <div class="logo-stage">
-        <img src="logo1.png" alt="DARKLAKE Emblem Dark" id="logo-first" />
-        <img src="logo2.png" alt="DARKLAKE Emblem Light" id="logo-second" />
+  <!-- Hero Section -->
+  <main>
+    <div class="hero">
+      <div class="logo-wrapper">
+        <!-- 1st Image: Dark Mode -->
+        <img src="dark-logo.png" alt="DARKLAKE Dark Emblem" class="hero-logo logo-dark" />
+        <!-- 2nd Image: Light Mode -->
+        <img src="light-logo.png" alt="DARKLAKE Light Emblem" class="hero-logo logo-light" />
       </div>
 
-      <div class="slogan-container">
-        <h1 class="slogan-text">Betrial is more than "DEATH"☠️</h1>
-        <p class="slogan-sub">Engineered in Limassol, Cyprus. Built on absolute loyalty and precision.</p>
+      <!-- Appears directly below the 2nd image in Light Mode -->
+      <p class="light-slogan">Betrial is more than "DEATH"☠️</p>
 
-        <div class="hero-cta-group">
-          <a href="#cyprus" class="btn-primary">Explore Cyprus HQ</a>
-          <a href="#manifesto" class="btn-link">Read the Code &rsaquo;</a>
-        </div>
-
-        <div>
-          <button type="button" class="replay-btn" id="replay-intro">Replay Sequence</button>
-        </div>
+      <span class="eyebrow">Limassol • Nicosia • Cyprus</span>
+      <h1>Precision without compromise.</h1>
+      <p class="hero-subtitle">
+        Engineered in the Eastern Mediterranean. DARKLAKE delivers sovereign digital infrastructure, private intelligence, and unyielding loyalty.
+      </p>
+      <div class="cta-group">
+        <a href="#divisions" class="btn-primary">Explore Architecture</a>
+        <a href="#cyprus" class="btn-secondary">Cyprus Operations &rsaquo;</a>
       </div>
     </div>
 
-    <!-- Philosophy Section -->
-    <section id="manifesto" class="section-light">
-      <div class="container">
-        <span class="eyebrow">The Code</span>
-        <h2 class="section-title">Loyalty isn’t a feature.<br />It’s the architecture.</h2>
-        <p class="section-lead">
-          Headquartered at the crossroads of the Eastern Mediterranean, DARKLAKE operates on a single uncompromising principle: trust is sacred, and betrayal carries a permanent consequence.
-        </p>
-
-        <div class="bento-grid">
-          <div class="bento-card">
-            <span class="stat-highlight">01</span>
-            <h3>Zero Compromise</h3>
-            <p>Every system, partnership, and protocol we deploy is stress-tested for absolute integrity under pressure.</p>
-          </div>
-          <div class="bento-card">
-            <span class="stat-highlight">02</span>
-            <h3>Mediterranean Reach</h3>
-            <p>Strategically positioned in Cyprus to bridge European regulatory standards with global operations.</p>
-          </div>
-          <div class="bento-card">
-            <span class="stat-highlight">03</span>
-            <h3>Silent Execution</h3>
-            <p>Minimalist exterior. Relentless core. We let outcomes speak louder than announcements.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Divisions Section -->
+    <!-- Bento Grid Section -->
     <section id="divisions" class="section-alt">
       <div class="container">
-        <span class="eyebrow">Core Operations</span>
-        <h2 class="section-title">Designed for total clarity.</h2>
-        <p class="section-lead">
-          Three specialized divisions operating out of our Nicosia and Limassol hubs.
-        </p>
+        <div class="section-header">
+          <h2>Built for absolute discretion.</h2>
+          <p>Three core pillars operating seamlessly across Europe and the Levant from our Cyprus headquarters.</p>
+        </div>
 
         <div class="bento-grid">
-          <div class="bento-card">
-            <h3>DARKLAKE Security</h3>
-            <p>Cryptographic infrastructure, private communications auditing, and sovereign asset protection.</p>
+          <div class="card">
+            <span class="card-tag">01 / Cyber Defense</span>
+            <h3>Zero-Trust Core</h3>
+            <p>Hardened cryptographic systems and air-gapped communication layers designed to withstand state-level intrusion.</p>
           </div>
-          <div class="bento-card">
-            <h3>DARKLAKE Advisory</h3>
-            <p>Cross-border corporate structuring, risk intelligence, and discreet strategic counsel across the EU.</p>
+          <div class="card">
+            <span class="card-tag">02 / Strategic Advisory</span>
+            <h3>Sovereign Risk</h3>
+            <p>Real-time geopolitical telemetry and maritime intelligence spanning the Mediterranean basin.</p>
           </div>
-          <div class="bento-card">
-            <h3>DARKLAKE Labs</h3>
-            <p>Proprietary hardware-software security research and next-generation defensive architecture.</p>
+          <div class="card">
+            <span class="card-tag">03 / Code of Conduct</span>
+            <h3>Unbroken Oath</h3>
+            <p>Trust is our primary currency. Every engagement is bound by strict non-disclosure and absolute accountability.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cyprus Headquarters Section -->
-    <section id="cyprus" class="section-light">
+    <!-- Cyprus HQ Section -->
+    <section id="cyprus">
       <div class="container">
-        <div class="cyprus-banner">
+        <div class="cyprus-panel">
           <div>
-            <span class="eyebrow" style="color: #86868b;">Republic of Cyprus</span>
-            <h3>Born on the island.<br />Built for the world.</h3>
-            <p>
-              Operating from the Limassol seafront district, DARKLAKE combines European Union jurisdiction with unmatched operational discretion.
+            <span class="card-tag">Headquarters</span>
+            <h2 style="font-size: 32px; letter-spacing: -0.02em; margin-bottom: 14px;">Rooted in Cyprus.</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+              Positioned at the crossroads of Europe, Asia, and Africa, our Limassol command center operates 24/7 under EU regulatory standards and independent private infrastructure.
             </p>
-            <a href="#contact" class="btn-primary">Request Briefing</a>
+            <p style="font-size: 14px; color: var(--text-secondary);">
+              <strong>Coordinates:</strong> 34.6786° N, 33.0413° E — Limassol, Republic of Cyprus
+            </p>
           </div>
-          <div class="cyprus-meta">
-            <div class="meta-item">
-              <span>Headquarters</span>
-              <strong>28 Oktovriou Avenue, Limassol 3105, Cyprus</strong>
+          <div class="stat-list">
+            <div class="stat-item">
+              <strong>99.99%</strong>
+              <span>Uptime SLA</span>
             </div>
-            <div class="meta-item">
-              <span>Coordinates</span>
-              <strong>34.6841° N, 33.0379° E</strong>
-            </div>
-            <div class="meta-item">
+            <div class="stat-item">
+              <strong>CY-EU</strong>
               <span>Jurisdiction</span>
-              <strong>Republic of Cyprus (EU Member State)</strong>
             </div>
-            <div class="meta-item">
-              <span>Direct Desk</span>
-              <strong>desk@darklake.cy</strong>
+            <div class="stat-item">
+              <strong>24/7</strong>
+              <span>Active Watch</span>
+            </div>
+            <div class="stat-item">
+              <strong>Zero</strong>
+              <span>Tolerance</span>
             </div>
           </div>
         </div>
@@ -641,27 +575,27 @@
     <!-- Contact Section -->
     <section id="contact" class="section-alt">
       <div class="container">
-        <div style="text-align: center; margin-bottom: 36px;">
-          <span class="eyebrow">Private Channel</span>
-          <h2 class="section-title">Initiate Contact.</h2>
+        <div class="section-header">
+          <h2>Initiate contact.</h2>
+          <p>Encrypted inquiries are routed directly to our Cyprus desk.</p>
         </div>
 
         <div class="contact-box">
-          <form id="contact-form">
+          <form id="inquiry-form">
             <div class="form-group">
-              <label for="name">Full Name or Alias</label>
-              <input type="text" id="name" placeholder="Alexandros K." required />
+              <label for="name">Identifier / Name</label>
+              <input type="text" id="name" placeholder="Enter your name or alias" required />
             </div>
             <div class="form-group">
-              <label for="email">Encrypted or Corporate Email</label>
+              <label for="email">Return Channel (Email)</label>
               <input type="email" id="email" placeholder="name@domain.com" required />
             </div>
             <div class="form-group">
-              <label for="message">Inquiry</label>
-              <textarea id="message" rows="4" placeholder="State your objective clearly..." required></textarea>
+              <label for="message">Briefing</label>
+              <textarea id="message" rows="4" placeholder="State your objective..." required></textarea>
             </div>
             <button type="submit" class="submit-btn">Transmit Message</button>
-            <p id="form-status">Transmission received by DARKLAKE Cyprus Desk.</p>
+            <p id="form-status"></p>
           </form>
         </div>
       </div>
@@ -671,826 +605,53 @@
   <!-- Footer -->
   <footer>
     <div class="footer-inner">
-      <p class="footer-note">
-        DARKLAKE Holdings Ltd. is registered in the Republic of Cyprus. All communications are subject to strict non-disclosure protocols.
-      </p>
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>Organization</h4>
-          <ul>
-            <li><a href="#manifesto">The Code</a></li>
-            <li><a href="#divisions">Divisions</a></li>
-            <li><a href="#cyprus">Cyprus HQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Locations</h4>
-          <ul>
-            <li><a href="#cyprus">Limassol Seafront</a></li>
-            <li><a href="#cyprus">Nicosia Office</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Governance</h4>
-          <ul>
-            <li><a href="#contact">Compliance &amp; EU GDPR</a></li>
-            <li><a href="#contact">Security Disclosures</a></li>
-            <li><a href="#contact">Terms of Engagement</a></li>
-          </ul>
-        </div>
+      <div class="footer-note">
+        DARKLAKE Operations Ltd. Registered in the Republic of Cyprus. All transmissions are monitored for integrity.
       </div>
       <div class="footer-bottom">
         <span>Copyright &copy; 2026 DARKLAKE Cyprus. All rights reserved.</span>
-        <span>Cyprus (English)</span>
+        <div class="footer-links">
+          <a href="#divisions">Privacy</a>
+          <a href="#cyprus">Terms of Engagement</a>
+          <a href="#contact">Cyprus Desk</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Sequence & UI Logic -->
   <script>
-    const heroStage = document.getElementById('hero-stage');
-    const navbar = document.getElementById('navbar');
-    const replayBtn = document.getElementById('replay-intro');
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
 
-    let sequenceTimer;
-
-    function runLogoSequence() {
-      // Reset to 1st dark logo
-      clearTimeout(sequenceTimer);
-      heroStage.classList.remove('light-revealed');
-      navbar.classList.add('dark-mode-nav');
-
-      // Transition to 2nd light logo + slogan after 2.4 seconds
-      sequenceTimer = setTimeout(() => {
-        heroStage.classList.add('light-revealed');
-        navbar.classList.remove('dark-mode-nav');
-      }, 2400);
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('darklake-theme', theme);
+      if (theme === 'light') {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Dark Mode';
+      } else {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Light Mode';
+      }
     }
 
-    // Trigger on page load
-    window.addEventListener('DOMContentLoaded', runLogoSequence);
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('darklake-theme') || 'dark';
+    setTheme(savedTheme);
 
-    // Allow manual replay
-    replayBtn.addEventListener('click', runLogoSequence);
-
-    // Contact form feedback
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      formStatus.style.display = 'block';
-      contactForm.reset();
-      setTimeout(() => {
-        formStatus.style.display = 'none';
-      }, 5000);
+    toggleBtn.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
     });
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DARKLAKE — Cyprus</title>
-  <style>
-    :root {
-      --bg-dark: #000000;
-      --bg-light: #ffffff;
-      --bg-alt: #f5f5f7;
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --crimson: #d70015;
-      --nav-height: 48px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: var(--font-sans);
-      color: var(--text-primary);
-      background-color: var(--bg-light);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Apple-style Frosted Glass Navigation */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--nav-height);
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      z-index: 1000;
-      transition: background 0.4s ease, border-color 0.4s ease;
-    }
-
-    header.dark-mode-nav {
-      background: rgba(0, 0, 0, 0.78);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    header.dark-mode-nav a {
-      color: #f5f5f7;
-    }
-
-    nav {
-      max-width: 1024px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-brand {
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-primary);
-      opacity: 0.85;
-      transition: opacity 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      opacity: 1;
-    }
-
-    /* Hero Logo Sequence Section */
-    .hero-sequence {
-      position: relative;
-      min-height: 100vh;
-      width: 100%;
-      padding-top: var(--nav-height);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background-color: var(--bg-dark);
-      transition: background-color 1.4s cubic-bezier(0.25, 1, 0.5, 1);
-      overflow: hidden;
-    }
-
-    .hero-sequence.light-revealed {
-      background-color: var(--bg-light);
-    }
-
-    .logo-stage {
-      position: relative;
-      width: min(340px, 76vw);
-      height: min(340px, 76vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logo-stage img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-      user-select: none;
-    }
-
-    #logo-first {
-      opacity: 1;
-      transform: scale(1);
-      z-index: 2;
-    }
-
-    #logo-second {
-      opacity: 0;
-      transform: scale(0.96);
-      z-index: 1;
-    }
-
-    .hero-sequence.light-revealed #logo-first {
-      opacity: 0;
-      transform: scale(1.04);
-    }
-
-    .hero-sequence.light-revealed #logo-second {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .slogan-container {
-      margin-top: 24px;
-      padding: 0 24px;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
-    }
-
-    .hero-sequence.light-revealed .slogan-container {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .slogan-text {
-      font-size: clamp(24px, 4.5vw, 44px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .slogan-sub {
-      margin-top: 12px;
-      font-size: clamp(15px, 2vw, 19px);
-      font-weight: 400;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
-    }
-
-    .hero-cta-group {
-      margin-top: 28px;
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-      padding: 11px 22px;
-      border-radius: 980px;
-      font-size: 15px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-link {
-      color: var(--accent);
-      padding: 11px 8px;
-      font-size: 15px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .btn-link:hover {
-      text-decoration: underline;
-    }
-
-    .replay-btn {
-      margin-top: 28px;
-      background: transparent;
-      border: 1px solid rgba(0, 0, 0, 0.16);
-      color: var(--text-secondary);
-      padding: 6px 14px;
-      border-radius: 980px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .replay-btn:hover {
-      border-color: var(--text-primary);
-      color: var(--text-primary);
-    }
-
-    /* Section Containers */
-    section {
-      padding: 96px 22px;
-    }
-
-    .section-alt {
-      background-color: var(--bg-alt);
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .section-title {
-      font-size: clamp(32px, 5vw, 52px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.08;
-      margin-bottom: 20px;
-    }
-
-    .section-lead {
-      font-size: clamp(18px, 2.3vw, 22px);
-      line-height: 1.45;
-      color: var(--text-secondary);
-      max-width: 720px;
-      margin-bottom: 48px;
-    }
-
-    /* Bento Grid (Apple-style feature cards) */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .bento-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 36px 30px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      transition: transform 0.3s ease;
-    }
-
-    .section-light .bento-card {
-      background: var(--bg-alt);
-    }
-
-    .bento-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .bento-card h3 {
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 12px;
-    }
-
-    .bento-card p {
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-
-    .stat-highlight {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    /* Cyprus Operations Split */
-    .cyprus-banner {
-      background: #000000;
-      color: #f5f5f7;
-      border-radius: 28px;
-      padding: 56px 40px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .cyprus-banner h3 {
-      font-size: clamp(26px, 3.5vw, 38px);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    .cyprus-banner p {
-      color: #a1a1a6;
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .cyprus-meta {
-      border-left: 1px solid rgba(255, 255, 255, 0.16);
-      padding-left: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .meta-item span {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #86868b;
-    }
-
-    .meta-item strong {
-      font-size: 15px;
-      font-weight: 500;
-      color: #f5f5f7;
-    }
-
-    /* Contact Form */
-    .contact-box {
-      max-width: 580px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 40px;
-      border-radius: 24px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid #d2d2d7;
-      font-family: inherit;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .submit-btn {
-      width: 100%;
-      background: var(--text-primary);
-      color: #ffffff;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .submit-btn:hover {
-      opacity: 0.88;
-    }
-
-    #form-status {
-      margin-top: 14px;
-      font-size: 14px;
-      text-align: center;
-      color: var(--accent);
-      display: none;
-    }
-
-    /* Apple-style Legal & Directory Footer */
-    footer {
-      background-color: var(--bg-alt);
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-      padding: 48px 22px 36px;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .footer-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .footer-note {
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      line-height: 1.5;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .footer-col h4 {
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .footer-col a {
-      color: var(--text-secondary);
-      text-decoration: none;
-    }
-
-    .footer-col a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-bottom {
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Mobile Adjustments */
-    @media (max-width: 768px) {
-      .nav-links {
-        gap: 16px;
-      }
-      .cyprus-banner {
-        grid-template-columns: 1fr;
-        padding: 36px 24px;
-      }
-      .cyprus-meta {
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-        padding-left: 0;
-        padding-top: 20px;
-      }
-      .contact-box {
-        padding: 28px 20px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navigation -->
-  <header id="navbar" class="dark-mode-nav">
-    <nav>
-      <a href="#top" class="nav-brand">DARKLAKE</a>
-      <ul class="nav-links">
-        <li><a href="#manifesto">Philosophy</a></li>
-        <li><a href="#divisions">Divisions</a></li>
-        <li><a href="#cyprus">Cyprus HQ</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <!-- Hero Sequence: 1st Image -> 2nd Image + Slogan -->
-  <main id="top">
-    <div class="hero-sequence" id="hero-stage">
-      <div class="logo-stage">
-        <img src="logo1.png" alt="DARKLAKE Emblem Dark" id="logo-first" />
-        <img src="logo2.png" alt="DARKLAKE Emblem Light" id="logo-second" />
-      </div>
-
-      <div class="slogan-container">
-        <h1 class="slogan-text">Betrial is more than "DEATH"☠️</h1>
-        <p class="slogan-sub">Engineered in Limassol, Cyprus. Built on absolute loyalty and precision.</p>
-
-        <div class="hero-cta-group">
-          <a href="#cyprus" class="btn-primary">Explore Cyprus HQ</a>
-          <a href="#manifesto" class="btn-link">Read the Code &rsaquo;</a>
-        </div>
-
-        <div>
-          <button type="button" class="replay-btn" id="replay-intro">Replay Sequence</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Philosophy Section -->
-    <section id="manifesto" class="section-light">
-      <div class="container">
-        <span class="eyebrow">The Code</span>
-        <h2 class="section-title">Loyalty isn’t a feature.<br />It’s the architecture.</h2>
-        <p class="section-lead">
-          Headquartered at the crossroads of the Eastern Mediterranean, DARKLAKE operates on a single uncompromising principle: trust is sacred, and betrayal carries a permanent consequence.
-        </p>
-
-        <div class="bento-grid">
-          <div class="bento-card">
-            <span class="stat-highlight">01</span>
-            <h3>Zero Compromise</h3>
-            <p>Every system, partnership, and protocol we deploy is stress-tested for absolute integrity under pressure.</p>
-          </div>
-          <div class="bento-card">
-            <span class="stat-highlight">02</span>
-            <h3>Mediterranean Reach</h3>
-            <p>Strategically positioned in Cyprus to bridge European regulatory standards with global operations.</p>
-          </div>
-          <div class="bento-card">
-            <span class="stat-highlight">03</span>
-            <h3>Silent Execution</h3>
-            <p>Minimalist exterior. Relentless core. We let outcomes speak louder than announcements.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Divisions Section -->
-    <section id="divisions" class="section-alt">
-      <div class="container">
-        <span class="eyebrow">Core Operations</span>
-        <h2 class="section-title">Designed for total clarity.</h2>
-        <p class="section-lead">
-          Three specialized divisions operating out of our Nicosia and Limassol hubs.
-        </p>
-
-        <div class="bento-grid">
-          <div class="bento-card">
-            <h3>DARKLAKE Security</h3>
-            <p>Cryptographic infrastructure, private communications auditing, and sovereign asset protection.</p>
-          </div>
-          <div class="bento-card">
-            <h3>DARKLAKE Advisory</h3>
-            <p>Cross-border corporate structuring, risk intelligence, and discreet strategic counsel across the EU.</p>
-          </div>
-          <div class="bento-card">
-            <h3>DARKLAKE Labs</h3>
-            <p>Proprietary hardware-software security research and next-generation defensive architecture.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cyprus Headquarters Section -->
-    <section id="cyprus" class="section-light">
-      <div class="container">
-        <div class="cyprus-banner">
-          <div>
-            <span class="eyebrow" style="color: #86868b;">Republic of Cyprus</span>
-            <h3>Born on the island.<br />Built for the world.</h3>
-            <p>
-              Operating from the Limassol seafront district, DARKLAKE combines European Union jurisdiction with unmatched operational discretion.
-            </p>
-            <a href="#contact" class="btn-primary">Request Briefing</a>
-          </div>
-          <div class="cyprus-meta">
-            <div class="meta-item">
-              <span>Headquarters</span>
-              <strong>28 Oktovriou Avenue, Limassol 3105, Cyprus</strong>
-            </div>
-            <div class="meta-item">
-              <span>Coordinates</span>
-              <strong>34.6841° N, 33.0379° E</strong>
-            </div>
-            <div class="meta-item">
-              <span>Jurisdiction</span>
-              <strong>Republic of Cyprus (EU Member State)</strong>
-            </div>
-            <div class="meta-item">
-              <span>Direct Desk</span>
-              <strong>desk@darklake.cy</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section-alt">
-      <div class="container">
-        <div style="text-align: center; margin-bottom: 36px;">
-          <span class="eyebrow">Private Channel</span>
-          <h2 class="section-title">Initiate Contact.</h2>
-        </div>
-
-        <div class="contact-box">
-          <form id="contact-form">
-            <div class="form-group">
-              <label for="name">Full Name or Alias</label>
-              <input type="text" id="name" placeholder="Alexandros K." required />
-            </div>
-            <div class="form-group">
-              <label for="email">Encrypted or Corporate Email</label>
-              <input type="email" id="email" placeholder="name@domain.com" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Inquiry</label>
-              <textarea id="message" rows="4" placeholder="State your objective clearly..." required></textarea>
-            </div>
-            <button type="submit" class="submit-btn">Transmit Message</button>
-            <p id="form-status">Transmission received by DARKLAKE Cyprus Desk.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-inner">
-      <p class="footer-note">
-        DARKLAKE Holdings Ltd. is registered in the Republic of Cyprus. All communications are subject to strict non-disclosure protocols.
-      </p>
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>Organization</h4>
-          <ul>
-            <li><a href="#manifesto">The Code</a></li>
-            <li><a href="#divisions">Divisions</a></li>
-            <li><a href="#cyprus">Cyprus HQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Locations</h4>
-          <ul>
-            <li><a href="#cyprus">Limassol Seafront</a></li>
-            <li><a href="#cyprus">Nicosia Office</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Governance</h4>
-          <ul>
-            <li><a href="#contact">Compliance &amp; EU GDPR</a></li>
-            <li><a href="#contact">Security Disclosures</a></li>
-            <li><a href="#contact">Terms of Engagement</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>Copyright &copy; 2026 DARKLAKE Cyprus. All rights reserved.</span>
-        <span>Cyprus (English)</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Interactive Sequence & UI Logic -->
-  <script>
-    const heroStage = document.getElementById('hero-stage');
-    const navbar = document.getElementById('navbar');
-    const replayBtn = document.getElementById('replay-intro');
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-
-    let sequenceTimer;
-
-    function runLogoSequence() {
-      // Reset to 1st dark logo
-      clearTimeout(sequenceTimer);
-      heroStage.classList.remove('light-revealed');
-      navbar.classList.add('dark-mode-nav');
-
-      // Transition to 2nd light logo + slogan after 2.4 seconds
-      sequenceTimer = setTimeout(() => {
-        heroStage.classList.add('light-revealed');
-        navbar.classList.remove('dark-mode-nav');
-      }, 2400);
-    }
-
-    // Trigger on page load
-    window.addEventListener('DOMContentLoaded', runLogoSequence);
-
-    // Allow manual replay
-    replayBtn.addEventListener('click', runLogoSequence);
-
-    // Contact form feedback
-    contactForm.addEventListener('submit', function (e) {
+    // Interactive Contact Form Feedback
+    document.getElementById('inquiry-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      formStatus.style.display = 'block';
-      contactForm.reset();
-      setTimeout(() => {
-        formStatus.style.display = 'none';
-      }, 5000);
+      const status = document.getElementById('form-status');
+      status.textContent = 'Encrypted dispatch logged. Our Limassol desk will respond.';
+      this.reset();
     });
   </script>
 </body>
