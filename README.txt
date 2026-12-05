@@ -1,37 +1,35 @@
-KERYNEIA CYPRUS — WEBSITE & GITHUB PAGES GUIDE
-==============================================
+DARKLAKE (CYPRUS) — GITHUB PAGES GUIDE
+======================================
 
-1. FILES IN THIS PROJECT
-------------------------
-- index.html      : Complete website (Apple-inspired layout, Cyprus details,
-                    Sun/Moon dark & light toggle, Apple Liquid Glass transition,
-                    dual-logo logic, and light-mode slogan).
-- README.txt      : Setup and publishing instructions.
-- logo-dark.png   : (Optional/Recommended) 1st image — shown in Dark Mode.
-- logo-light.png  : (Optional/Recommended) 2nd image — shown in Light Mode.
-
-Note: If you have not uploaded logo-dark.png and logo-light.png yet, index.html
-automatically displays built-in fallback emblems so the site still looks complete.
-Once you add your own logo-dark.png and logo-light.png files in the same folder
-as index.html, they will load automatically.
-
-2. PUBLISH TO GITHUB & OPEN ON ANOTHER PHONE
+1. FILES TO UPLOAD TO YOUR GITHUB REPOSITORY
 ------------------------------------------
-Step 1: Create a new repository on GitHub (for example: keryneia-cyprus).
-Step 2: Upload index.html and README.txt (plus logo-dark.png and logo-light.png
-        if you have custom logo images) to the main branch of the repository.
-Step 3: On GitHub, go to Settings -> Pages.
-Step 4: Under "Build and deployment", set Source to "Deploy from a branch",
-        select the "main" branch and "/ (root)" folder, then click Save.
-Step 5: Wait 1-2 minutes for GitHub Pages to publish your URL:
-        https://<your-github-username>.github.io/<repository-name>/
-Step 6: Open that link in Safari or Chrome on any phone.
+- index.html : Complete DARKLAKE website (Apple-inspired layout, Cyprus
+               branding, Sun/Moon button, 2x-speed Apple Liquid Glass
+               transition, dual logo switching, and light-mode slogan).
+- README.txt : Setup and publishing instructions.
+- 2284.png   : 1st logo image — displayed in Dark Mode.
+- 2282.png   : 2nd logo image — displayed in Light Mode.
 
-3. FEATURES INCLUDED
---------------------
-- Top Sun & Moon button dedicated exclusively to switching between Dark and Light mode.
-- Apple Liquid Glass frosted-glass wave transition on theme change.
-- 1st image appears in Dark Mode; 2nd image appears in Light Mode.
-- Slogan below the 2nd image in Light Mode:
-  Betrial is more than "DEATH"☠️
-- Cyprus-based branding, sections, and footer.
+Make sure 2284.png and 2282.png are placed in the root folder alongside
+index.html so both images load properly on GitHub Pages.
+
+2. HOW TO PUBLISH ON GITHUB & BROWSE FROM ANOTHER PHONE
+-----------------------------------------------------
+1. Create a new repository on GitHub (for example: darklake-cyprus).
+2. Upload index.html, README.txt, 2284.png, and 2282.png to the root of
+   the main branch.
+3. Open your repository -> Settings -> Pages.
+4. Under "Build and deployment", select Source: "Deploy from a branch",
+   choose branch "main" and folder "/ (root)", then click Save.
+5. Wait 1-2 minutes, then open your live GitHub Pages URL on any phone:
+   https://<your-username>.github.io/<repository-name>/
+
+3. INCLUDED DETAILS
+-------------------
+- Top Sun & Moon button dedicated exclusively to switching between Dark
+  and Light mode.
+- Apple Liquid Glass transition running at 2x speed.
+- Dark Mode shows 2284.png; Light Mode shows 2282.png with the slogan
+  below it: Betrial is more than "DEATH"☠️
+- Cyprus-based sections, metadata, and Apple-inspired layout.
+
